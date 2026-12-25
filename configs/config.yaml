@@ -1,0 +1,48 @@
+# HandoffMedSys 配置文件
+
+app:
+  name: handoff-med-sys
+  env: development
+  version: 1.0.0
+
+server:
+  port: 8080
+  read_timeout: 30s
+  write_timeout: 30s
+  idle_timeout: 60s
+
+database:
+  host: localhost
+  port: 5432
+  user: postgres
+  password: ""
+  dbname: handoff_med_sys
+  sslmode: disable
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 5m
+
+redis:
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
+
+log:
+  level: info      # debug, info, warn, error
+  format: json     # json, console
+
+jwt:
+  secret: change-me-in-production
+  access_token_ttl: 15m
+  refresh_token_ttl: 168h  # 7 days
+  issuer: handoff-med-sys
+
+llm:
+  provider: openai     # openai, azure, qianwen, zhipu, ollama, deepseek
+  api_key: ""          # 在环境变量或config.dev.yaml中设置
+  base_url: ""         # 留空使用默认URL
+  model: ""            # 留空使用默认模型
+  temperature: 0.7     # 生成温度 0.0-2.0
+  max_tokens: 4096     # 最大token数
+  timeout: 120         # 超时时间（秒）
